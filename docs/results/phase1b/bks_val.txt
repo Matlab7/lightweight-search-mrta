@@ -41,6 +41,6 @@ MA-AT-50-5-50: 10 BKS, mean 19.091; found by ALNS2-8@2B1 5, ALNS2-16x90s 2, ALNS
 MA-AT-50-5-200: 10 BKS, mean 60.233; found by ALNS2-16x240s 5, ALNS2-8@2B1 4, ALNS2-1@2B1 1
   ALNS2-16x240s      n=10 gap to BKS 0.38%, found BKS 5, own gain T/2 -> T 0.14%
 
-wrote /home/jovyan/dev/cbba-sota/runs/bks/val_bks.json: 90 instances
+wrote <repo>/runs/bks/val_bks.json: 90 instances
 wrote docs/results/phase1b/bks_val.csv
 wrote docs/results/phase1b/bks_val_runs.csv

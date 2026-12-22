@@ -1,6 +1,6 @@
 #!/bin/bash
 # Regenerates the confirmatory test-split tables of the paper from runs/anytime_test (gitignored), the campaign of the
-# frozen pre-registration (docs/prereg-phase1.md): grid "test", 8 H1 settings x 50 instances, host dhcho-dev-2gpus-0.
+# frozen pre-registration (docs/prereg-phase1.md): grid "test", 8 H1 settings x 50 instances, host host-A.
 set -e
 cd "$(dirname "$0")/../../.."
 OUT=docs/results/test

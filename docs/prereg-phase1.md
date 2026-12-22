@@ -60,7 +60,7 @@ Budgets include construction and model building. Parameters are the dev choices 
 
 ## Execution
 
-- Host `dhcho-dev-2gpus-0` (2 x Intel Xeon Platinum 8480C, 57.6-CPU cgroup quota), at most 6 lanes of 8 CPUs pinned
+- Host `host-A` (2 x Intel Xeon Platinum 8480C, 57.6-CPU cgroup quota), at most 6 lanes of 8 CPUs pinned
   one per physical core; jobs of all methods shuffled into the same lanes; no other campaign on the host (the user's
   GPU keep-alive process may run, about 2 CPUs). Command: `anytime.py run --split test --grid test --n 50 --n-large 50
   --lanes 6 --out runs/anytime_test` from a clean worktree of the freeze commit (`scripts/campaign_worktree.sh`).

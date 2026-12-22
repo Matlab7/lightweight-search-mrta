@@ -3,7 +3,7 @@
 cbja/network.py is an event-driven radio (analytic link boundaries, per-packet loss, in-flight drop when a link
 breaks) and needs simpy, so this script runs under the cbja venv:
 
-    /home/jovyan/dev/cbja/.venv/bin/python scripts/trackD_comm_crosscheck.py [--json]
+    CBJA_ROOT=/path/to/cbja /path/to/cbja/.venv/bin/python scripts/trackD_comm_crosscheck.py [--json]
 
 Mapping: 1 time unit = 1 s, TICK = 0.1 s = cbja baseline latency 100 ms, bandwidth 1e9 kbps (no serialization
 delay), no ACKs, no retries. cbja is used as a small-case ORACLE only.
@@ -22,13 +22,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-CBJA = Path("/home/jovyan/dev/cbja")
+CBJA = Path(os.environ.get("CBJA_ROOT", "third_party/cbja"))
 sys.path[:0] = [str(ROOT / "src"), str(CBJA)]
 
 from mrta_search.dyn.comm import (

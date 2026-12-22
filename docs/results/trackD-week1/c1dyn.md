@@ -270,7 +270,7 @@ At 200 tasks, SPARC-L is only 4.4% better than RL(g.), close to the K3 threshold
 ## 11. Reproduce
 
 ```bash
-cd /home/jovyan/dev/cbba-sota
+cd <repo>
 # 1. B4 calibration (writes runs/trackD/c1dyn/b4_budget.json; primary entries frozen in b4_budget_primary_frozen.json)
 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 8-39 .venv/bin/python scripts/trackD_c1dyn.py calibrate \
     --instances 0-19 --seeds 0 --procs 20

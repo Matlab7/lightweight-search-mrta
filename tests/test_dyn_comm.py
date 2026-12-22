@@ -6,6 +6,7 @@ budget, leader election, leases and failure suspicion, arm scopes, an end-to-end
 from __future__ import annotations
 
 import json
+import os
 import math
 import subprocess
 import sys
@@ -65,7 +66,7 @@ from mrta_search.dyn.replica import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CBJA_PY = Path("/home/jovyan/dev/cbja/.venv/bin/python")
+CBJA_PY = Path(os.environ["CBJA_PY"]) if "CBJA_PY" in os.environ else None
 
 
 # ------------------------------------------------------------------------------------------------ CRDT laws (G3)
@@ -761,7 +762,7 @@ def test_ideal_heartbeat_is_every_tick():
 
 
 # ------------------------------------------------------------------------------------------------ cbja oracle
-@pytest.mark.skipif(not CBJA_PY.exists(), reason="cbja venv (simpy) not available")
+@pytest.mark.skipif(CBJA_PY is None or not CBJA_PY.exists(), reason="cbja venv (simpy) not available")
 def test_channel_matches_cbja_network_on_five_cases():
     out = subprocess.run([str(CBJA_PY), str(ROOT / "scripts" / "trackD_comm_crosscheck.py"), "--json"],
                          capture_output=True, text=True, timeout=300, env={"OMP_NUM_THREADS": "1", "PATH": ""},

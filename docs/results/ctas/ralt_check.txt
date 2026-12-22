@@ -1,4 +1,4 @@
-CTAS-D port check (cbba_sota.solvers.ctas); started 2026-09-28T18:43:39, finished 2026-09-28T19:00:06; code 368469ba84962cca699745c2660c01971b5c39ad; OR-Tools 9.15.6755; host dhcho-4gpu-0; command: scripts/ctas_check.py
+CTAS-D port check (cbba_sota.solvers.ctas); started 2026-09-28T18:43:39, finished 2026-09-28T19:00:06; code 368469ba84962cca699745c2660c01971b5c39ad; OR-Tools 9.15.6755; host host-B; command: scripts/ctas_check.py
 jobs: 2 at a time, pinned to CPUs ['34,38,45-47,50,52,73', '7,15,17,20-21,25,28,33']; load1 at job starts 21.5..39.5
 
 == 1. Shipped Gurobi CTAS-D runs (RALTestSet results.yaml, 600 s)

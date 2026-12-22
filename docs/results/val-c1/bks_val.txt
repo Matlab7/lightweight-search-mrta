@@ -77,6 +77,6 @@ MA-AT-150-5-500: on 5 instances, best ALNS-derived plan 39.883 vs best plan with
 
 MA-AT-150-5-500: 5 BKS, mean 39.883; found by ALNS2-8@B1 5
 
-wrote /home/jovyan/dev/cbba-sota/runs/bks/val_bks.json: 100 instances
+wrote <repo>/runs/bks/val_bks.json: 100 instances
 wrote docs/results/val-c1/bks_val.csv
 wrote docs/results/val-c1/bks_val_runs.csv

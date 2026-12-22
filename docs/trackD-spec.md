@@ -124,7 +124,7 @@ Families are frozen by this document. Every family is reported, F0 included.
 - **Links.** A link is up when the analytic distance between the two robots' straight-line legs is at most R, and the message survives its loss draw.
 - **Latency.** One tick per hop. Multi-hop relaying needs one tick per hop, with no instant flooding.
 - **Gossip.** Per-node byte budget; delta gossip by version digests.
-- **Oracle.** Cross-check against `/home/jovyan/dev/cbja/cbja/network.py` as a small-case oracle only (5 cases).
+- **Oracle.** Cross-check against `<external-repo>/cbja/network.py` as a small-case oracle only (5 cases).
 
 ### 3.6 Time and compute accounting
 
@@ -357,7 +357,7 @@ Four agents: A (env), B (planner and optimisation baselines), C (comm and protoc
 Code goes in a new package `cbba_sota/dyn/`:
 - `env.py`, `perturb.py`, `rh_kernels.py`, `sparc.py`, `replica.py`, `comm.py`, `protocols.py`;
 - `baselines/{rl_online, rl_mpc, cpsat_rh, constructor_rh, ditags, cbta}.py`;
-- `scripts/trackD_run.py` (resumable JSONL; reuse the pattern of `/home/jovyan/dev/cbja/scripts/run_v5.py`) and `scripts/trackD_analyze.py`;
+- `scripts/trackD_run.py` (resumable JSONL; reuse the pattern of `<external-repo>/scripts/run_v5.py`) and `scripts/trackD_analyze.py`;
 - tests in `tests/test_dyn_*.py`.
 
 Pin the ALNS v2 commit before porting, because another agent is editing `cbba_sota/solvers`. Pilots use dev only: 4 settings × 20 instances × 2 CRN seeds unless stated.

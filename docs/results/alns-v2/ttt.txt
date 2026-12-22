@@ -1,5 +1,5 @@
 == Time until the run's best reaches CP-SAT-LNS (8 threads) at B1
-/home/jovyan/dev/cbba-sota/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in scalar subtract
+<repo>/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:4608: RuntimeWarning: invalid value encountered in scalar subtract
   diff_b_a = b - a
 MA-AT-150-10-500   v2             x1 budget  560.20s  reached 10/10  median   28.10s  q25   28.07s  q75   28.17s
 MA-AT-150-5-500    v2             x1 budget  560.50s  reached 10/10  median   28.25s  q25   28.13s  q75   28.29s

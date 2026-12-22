@@ -1,4 +1,4 @@
-/home/jovyan/dev/cbba-sota/scripts/alns_ablation.py:206: RuntimeWarning: Mean of empty slice
+<repo>/scripts/alns_ablation.py:206: RuntimeWarning: Mean of empty slice
   ys = [np.nanmean([_at(rows[i]["trace"], f * limit) / cp[setting, i] for i in idx]) for f in fracs]
 MA-AT-150-10-500 v2 0.10:0.9246 0.20:0.9065 0.30:0.8968 0.40:0.8914 0.50:0.8873 0.60:0.8850 0.70:0.8808 0.80:0.8771 0.90:0.8754 1.00:0.8729
 MA-AT-150-10-500 v1 0.10:1.0430 0.20:1.0240 0.30:1.0128 0.40:1.0037 0.50:0.9971 0.60:0.9909 0.70:0.9840 0.80:0.9771 0.90:0.9717 1.00:0.9658
