@@ -1,0 +1,28 @@
+\begin{table}[h]
+\centering
+\small
+\caption{Exploratory operator and parameter sensitivity on validation instances 0--9 of MA-AT (25 robots, 50 tasks; 50 robots, 200 tasks), 1 core, 2\,s, paired seeds in randomised order. Values are mean paired percentage change in makespan relative to the full configuration (positive = worse).}
+\label{tab:supp-operators}
+\begin{tabular}{lrr}
+\toprule
+Modification & MA-AT (25r, 50t) & MA-AT (50r, 200t) \\
+\midrule
+\multicolumn{3}{l}{\emph{Destroy / exchange operators (leave-one-out)}} \\
+Disable random removal & +0.42\% & +0.30\% \\
+Disable related (Shaw) removal & +0.66\% & +0.16\% \\
+Disable worst-wait removal & +0.13\% & +0.45\% \\
+Disable critical-path removal & +0.95\% & +0.73\% \\
+Disable route-segment removal & +0.14\% & +0.25\% \\
+Disable equal-trait tail exchange & +0.99\% & +0.20\% \\
+\midrule \multicolumn{3}{l}{\emph{Repair rules (leave-one-out)}} \\
+Disable random-order repair & $-$0.04\% & $-$0.14\% \\
+Disable noisy-arrival repair & +0.35\% & +0.11\% \\
+Disable largest-requirement-first repair & $-$0.10\% & $-$0.56\% \\
+Disable regret-2 repair & $-$0.82\% & $-$0.06\% \\
+\midrule \multicolumn{3}{l}{\emph{Development constants (single-factor perturbation)}} \\
+Insertion position cap $64 \to 32$ & +0.52\% & $-$0.11\% \\
+Maximum removal size $q_{\max} \to 2 q_{\max}$ & +0.29\% & $-$0.56\% \\
+Arrival noise perturbation $20\% \to 10\%$ & $-$0.13\% & +0.07\% \\
+\bottomrule
+\end{tabular}
+\end{table}

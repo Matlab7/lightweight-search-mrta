@@ -1,18 +1,17 @@
 Heterogeneous robot teams must form coalitions whose combined capabilities cover each task's requirements and
-whose members arrive together before the task can start. This couples coalition formation, routing and scheduling,
-and learned policies have recently been reported as the state of the art for it. We ask whether that claim survives a
-comparison at equal compute, and how much compute a well-engineered search needs to win. We present an adaptive large neighbourhood search (ALNS) over a deadlock-free plan
-representation, a global task order with a minimal covering coalition per task, whose evaluator reproduces the
-benchmark's simulator exactly and scores an insertion move in time linear in the coalition size. On the HeteroMRTA
-benchmark, with up to 150 robots and 500 tasks, we compare it with the published reinforcement-learning policy,
-three methods built on the constraint solver CP-SAT (including a fully parallel large neighbourhood search), the exact
-MILP the benchmark used (CTAS-D, ported to an open solver), and
-greedy restarts.
-The competitors run on 8 pinned cores for the benchmark's own time budgets, and the confirmatory test run follows a
-pre-registration frozen before it. A fraction of that compute suffices: on one core for 2\,s, at most
-\ShareTwohi\% of a competitor's CPU time, ALNS is significantly better than every competitor on \Ctwoheld{} of the 8
-settings and than the learned policy on all \CtwoRLheld{}. At equal compute, it is significantly
-better than every competitor on all \ConeBheld{} settings, with plans \mbox{\ConeBclasslo--\ConeBclasshi\%} shorter
-than those of the CP-SAT-based methods and greedy restarts and \mbox{\ConeBrlgainlo--\ConeBrlgainhi\%} shorter than
-those of the learned policy. Making CP-SAT fully parallel does not close the gap, and the exact MILP finds a plan
-within the budget for only \CtasSolved{} of the \CtasRuns{} instances with up to 200 tasks.
+whose members arrive together before the task starts. This couples coalition formation, routing and scheduling,
+and a published reinforcement-learning (RL) policy has recently been reported as state of the art on the static
+HeteroMRTA benchmark. We ask whether that advantage holds for centralised offline planning on static HeteroMRTA
+instances at equal compute, and how much compute search needs. We present an adaptive large neighbourhood search
+(ALNS) over a deadlock-free plan representation---a global task order with a minimal covering coalition per
+task---whose evaluator reproduces the benchmark's simulator exactly and scores an insertion move in time linear in
+the coalition size. On the eight static HeteroMRTA settings with 50--500 tasks and up to 150 robots, we compare
+ALNS with the released RL policy of Dai et al.\ (evaluated offline, not in its intended decentralised reactive
+regime), three CP-SAT-based methods (including fully parallel LNS), the exact MILP CTAS-D (ported to an open
+solver) and greedy restarts. All competitors run on 8 pinned CPU cores for the benchmark's time budgets under a
+pre-registered protocol. On one core for 2\,s (at most \ShareTwohi\% of a competitor's CPU time), ALNS is
+significantly better than every competitor on \Ctwoheld{} of 8 settings and than the RL policy on all
+\CtwoRLheld{}. At equal compute, it beats every competitor on all \ConeBheld{} settings, with plans
+\mbox{\ConeBclasslo--\ConeBclasshi\%} shorter than the CP-SAT methods and greedy restarts and
+\mbox{\ConeBrlgainlo--\ConeBrlgainhi\%} shorter than the RL policy. Parallelising CP-SAT does not close the gap,
+and CTAS-D solves only \CtasSolved{} of \CtasRuns{} instances up to 200 tasks.

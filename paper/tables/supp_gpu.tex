@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\small
+\caption{Exploratory GPU rollout comparison across all five 50-task development settings (20 instances each, 100 total). GPU RL takes the best of the first 10 or all 256 CUDA rollouts from the same batch; CPU ALNS is the per-instance mean of three seeds at 2\,s on one CPU core. Reductions are averaged across paired instances.}
+\label{tab:supp-gpu}
+\begin{tabular}{lccccc}
+\toprule
+50-task development setting & GPU RL (10) & GPU RL (256) & 256 vs.\ 10 & CPU ALNS (1c, 2\,s) & ALNS vs.\ GPU 256 \\
+\midrule
+SA-BT, 25r, 50t & 34.84 & 33.37 & $-4.2\%$ & 28.01 & $-16.1\%$ \\
+SA-BT, 50r, 50t & 23.26 & 22.43 & $-3.6\%$ & 17.90 & $-20.1\%$ \\
+SA-AT, 50r, 50t & 37.63 & 36.13 & $-4.0\%$ & 29.73 & $-17.6\%$ \\
+MA-AT, 25r, 50t & 49.55 & 47.03 & $-5.1\%$ & 36.68 & $-22.3\%$ \\
+MA-AT, 50r, 50t & 28.55 & 27.31 & $-4.3\%$ & 21.19 & $-23.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}

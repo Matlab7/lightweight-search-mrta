@@ -33,7 +33,7 @@ METHODS = [  # (row key, name, colour, description)
     ("CPSAT", "CP-LNS", "#D55E00", "large neighbourhood search that repairs with CP-SAT (8 threads)"),
     ("CPFULL", "CP-SAT full model", "#009E73", "CP-SAT's own search on the complete model"),
     ("CONSTRUCT", "Greedy restarts", "#7F7F7F", "8 streams of randomized greedy constructions"),
-    ("RL", "RL policy (published)", "#CC79A7", "the published reinforcement-learning policy, best sampled rollout"),
+    ("RL", "RL policy (published)", "#CC79A7", "published RL policy of Dai et al. (2025), evaluated offline (best sampled rollout)"),
     ("CTAS", "CTAS-D (exact MILP)", "#56B4E9", "the exact mixed-integer program used by the benchmark paper"),
 ]
 
@@ -116,15 +116,17 @@ def main() -> None:
 
 
 def write_index(site: Path) -> None:
-    """index.html for GitHub Pages: the page content (page.html) inside a full document, not indexed by search
-    engines while the paper is under anonymous review."""
+    """index.html for GitHub Pages: public companion demo for the AAMAS 2027 Proceedings paper."""
     page = (site / "page.html").read_text()
     cut = page.index("</style>") + len("</style>")
     head, body = page[:cut], page[cut:]
     (site / "index.html").write_text(
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-        '<meta name="robots" content="noindex, nofollow">\n' + head + "\n</head>\n<body>\n" + body + "\n</body>\n</html>\n")
+        '<meta name="description" content="Interactive mission replay comparing centralised offline ALNS with '
+        'CP-SAT, CTAS-D, greedy restarts, and Dai et al.\'s published RL policy on static HeteroMRTA '
+        '(Proceedings of AAMAS 2027).">\n'
+        + head + "\n</head>\n<body>\n" + body + "\n</body>\n</html>\n")
 
 
 if __name__ == "__main__":

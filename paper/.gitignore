@@ -7,6 +7,7 @@
 *.build.log
 *.pdf
 !by.pdf
+!supplement.pdf
 !figures/*.pdf
 figures/overview_preview.png
 supplementary.zip

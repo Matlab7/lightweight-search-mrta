@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Coalition Mission Replay</title>
+<meta name="description" content="Interactive mission replay comparing centralised offline ALNS with CP-SAT, CTAS-D, greedy restarts, and Dai et al.'s published RL policy on static HeteroMRTA (Proceedings of AAMAS 2027).">
+<title>Coalition Mission Replay — AAMAS 2027 Proceedings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -114,6 +114,9 @@ dl.methods { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr
 dl.methods dt { font-weight: 600; display: flex; gap: .45rem; align-items: center; }
 dl.methods dd { margin: 0; color: var(--muted); }
 footer { color: var(--muted); font-size: .88rem; display: grid; gap: .4rem; }
+.meta-links { display: flex; flex-wrap: wrap; gap: .35rem .9rem; align-items: center; font-size: .92rem; color: var(--muted); }
+.meta-links a, footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.meta-links a:hover, footer a:hover { text-decoration: underline; }
 @media (max-width: 40rem) { dl.methods { grid-template-columns: 1fr; } dl.methods dd { margin-bottom: .4rem; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -123,11 +126,19 @@ footer { color: var(--muted); font-size: .88rem; display: grid; gap: .4rem; }
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">HeteroMRTA benchmark · one test instance · every plan replayed in the benchmark simulator</div>
+    <div class="eyebrow">AAMAS 2027 Proceedings (Research Paper Track) · Static HeteroMRTA · Centralised offline planning</div>
     <h1>Coalition Mission Replay</h1>
-    <p class="lede">A task can start only when robots with all the skills it needs have arrived. Below, the plan our search
-      (ALNS) finds plays next to the plan of each competitor. All methods ran on the same 8 CPU cores for the same time
-      budget, and the benchmark's own simulator executes every plan.</p>
+    <p class="lede">A task can start only once robots covering all its required skills have arrived. Below, the
+      centralised offline plan found by our adaptive large neighbourhood search (ALNS) plays alongside each competitor on
+      static HeteroMRTA test instances, including the published RL policy of Dai et al. (evaluated offline rather than in
+      its intended decentralised reactive setting). Every method ran on the same 8 CPU cores for the same time budget,
+      and the benchmark's simulator executes every plan.</p>
+    <!-- TODO: Once Sheridan DOI (https://doi.org/10.65109/XXXXXXXX) arrives (and PC-chair title approval is confirmed), sync DOI below and rerun write_index. -->
+    <div class="meta-links">
+      <span><strong>Doohyun Cho, Woo-Cheol Lee</strong> · Proceedings of AAMAS 2027</span>
+      <a href="https://github.com/Matlab7/lightweight-search-mrta" rel="noopener">Code &amp; Archival Supplement (GitHub)</a>
+      <span>DOI: pending</span>
+    </div>
   </header>
 
   <nav class="cases" id="cases" aria-label="Instance"></nav>
@@ -214,9 +225,13 @@ footer { color: var(--muted); font-size: .88rem; display: grid; gap: .4rem; }
   </section>
 
   <footer>
-    <p>Research demo accompanying a paper under anonymous review. Instances come from the public HeteroMRTA benchmark
-      generator; the plans are the ones produced in our pre-registered test campaign, and each makespan is the
-      simulator's own score.</p>
+    <!-- TODO: Replace "DOI pending" with assigned IFAAMAS DOI link once received from Sheridan. -->
+    <p>Interactive companion replay for <em>Lightweight Adaptive Large Neighbourhood Search for Offline Heterogeneous Multi-Robot Task Allocation</em> (Doohyun Cho and Woo-Cheol Lee, Proceedings of AAMAS 2027, Research Paper Track;
+      DOI pending). Instances come from the public static HeteroMRTA benchmark generator (Dai et al., 2025); all plans
+      are centralised offline solutions from our pre-registered test campaign (evaluating Dai et al.'s released RL policy
+      offline), and each makespan is the simulator's own score.</p>
+    <p>Source code, raw test logs, and the archival supplementary material:
+      <a href="https://github.com/Matlab7/lightweight-search-mrta" rel="noopener">github.com/Matlab7/lightweight-search-mrta</a>.</p>
   </footer>
 </div>
 
@@ -634,7 +649,7 @@ footer { color: var(--muted); font-size: .88rem; display: grid; gap: .4rem; }
     }).join("") + `<span class="note">Icons are illustrative: in the benchmark, robot types differ only in their skills.</span>`;
     drawLegendIcons();
     $("budget-note").textContent = `Budget for every method: ${fmt(data.budget_s, 1)} s of computation on 8 CPU cores ` +
-      `(the time the benchmark paper reports for its learned policy with ten samples). Instance: ${data.robots_n} robots of ` +
+      `(the time Dai et al. report for their RL policy with ten sampled rollouts). Instance: ${data.robots_n} robots of ` +
       `${data.species_n} types, ${data.tasks_n} tasks; test instance ${data.instance} of setting ${data.setting}.`;
     $("methods").innerHTML = ms.map((m) => `<dt><i class="swatch" style="background:${m.colour}"></i>${m.name}</dt>` +
       `<dd>${m.desc}${m.status === "ok" ? "" : ` (${m.status} on this instance)`}</dd>`).join("");

@@ -1,5 +1,5 @@
-%%% AAMAS 2027 submission (main track, anonymous). Build: paper/build.sh
-\documentclass[sigconf,anonymous]{aamas}
+%%% AAMAS 2027 Proceedings camera-ready (Research Paper Track). Build: paper/build.sh
+\documentclass[sigconf]{aamas}
 
 \usepackage{balance}
 \usepackage{booktabs}
@@ -13,6 +13,14 @@
 % fonts of the template (Linux Libertine, Inconsolata) installed in the user texmf: load their maps explicitly
 \pdfmapfile{+libertine.map}\pdfmapfile{+zi4.map}\pdfmapfile{+newtx.map}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% == IMPORTANT: Assigned IFAAMAS/AAMAS DOI ==
+%%% Paste the 8-character DOI suffix from Sheridan's email
+%%% ("About your submission ... DOI: V1X2Y3Z4") into \doi{...} below.
+%%% Do NOT modify \acmDOI{} in the copyright block.
+\doi{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% AAMAS-2027 copyright block (do not change!)
 \makeatletter
 \gdef\@copyrightpermission{
@@ -27,14 +35,15 @@
 \makeatother
 
 \setcopyright{ifaamas}
-\acmConference[AAMAS 2027]{Proc.\@ of the 26th International Conference
-on Autonomous Agents and Multiagent Systems (AAMAS 2027)}{3--7 May 2027}{Hanoi, Vietnam}{M.~Baldoni, F.~Fang, W.~Yeoh, N.~Yorke-Smith (eds.)}
+\acmConference[AAMAS 2027]{Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027)}{3--7 May 2027}{Hanoi, Vietnam}{M.~Baldoni, F.~Fang, W.~Yeoh, N.~Yorke-Smith (eds.)}
 \copyrightyear{2027}
 \acmYear{2027}
 \acmDOI{}
+%\acmPrice{}
 \acmISBN{}
 
-\acmSubmissionID{1116}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \acmSubmissionID{1116}
 \submissionType{Research Paper Track}
 
 \input{tables/numbers}
@@ -43,11 +52,26 @@ on Autonomous Agents and Multiagent Systems (AAMAS 2027)}{3--7 May 2027}{Hanoi, 
 \newcommand{\Bone}{$B_1$\xspace}
 \newcommand{\Btwo}{$2B_1$\xspace}
 
-\title[Lightweight Search for Heterogeneous Multi-Robot Task Allocation]{Lightweight Search Beats Exact Solvers and
-Learned Policies in Heterogeneous Multi-Robot Task Allocation}
+%%% NOTE (Sheridan Rule e): Narrowed title per AC yzB3 and reviewers (wQEy, YgiV, QeUW);
+%%% pending PC-chair approval reply from aamas2027pcs@gmail.com.
+\title[Lightweight ALNS for Offline Heterogeneous MRTA]{Lightweight Adaptive Large Neighbourhood Search for Offline Heterogeneous Multi-Robot Task Allocation}
 
-\author{Anonymous Author(s)}
-\affiliation{\institution{Anonymous Institution}\country{Anonymous}}
+%%% Unbatched authorship blocks (required by ACM/Sheridan).
+\author{Doohyun Cho}
+\affiliation{
+  \institution{Dnotitia, Inc.}
+  \city{Seoul}
+  \country{Republic of Korea}}
+\email{dhcho@dnotitia.com}
+\orcid{0000-0001-6237-0072}
+
+\author{Woo-Cheol Lee}
+\affiliation{
+  \institution{Dnotitia, Inc.}
+  \city{Seoul}
+  \country{Republic of Korea}}
+\email{wclee@dnotitia.com}
+\orcid{0000-0003-1308-2319}
 
 \begin{abstract}
 \input{sections/abstract}
@@ -58,8 +82,10 @@ search; Constraint programming; Benchmarking}
 
 \begin{document}
 
-\pagestyle{fancy}
-\fancyhead{}
+%%% Camera-ready papers keep the default running headers from aamas.cls
+%%% (matching AAMAS_2027_sample_proceedings_Main_Track.pdf).
+%\pagestyle{fancy}
+%\fancyhead{}
 
 \maketitle
 
@@ -73,6 +99,12 @@ search; Constraint programming; Benchmarking}
 
 \section*{Use of AI Assistance}
 \input{sections/disclosure}
+
+%%% Optional acknowledgements (allowed on extra pages with references ONLY).
+%%% TODO: Uncomment and fill funding/grant/people acknowledgements if applicable.
+% \begin{acks}
+% TODO: Add funding and acknowledgements here.
+% \end{acks}
 
 \balance
 \bibliographystyle{ACM-Reference-Format}

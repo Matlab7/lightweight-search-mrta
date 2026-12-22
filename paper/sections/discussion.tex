@@ -1,63 +1,58 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Why search wins here.} The learned policy builds a plan in one pass of sequential decisions, and sampling
-more rollouts adds diversity but no improvement of a given plan. ALNS spends the same time improving one plan with
-many cheap, exact moves: our representation keeps every move feasible, and Eq.~\eqref{eq:insert} scores an insertion
-in time linear in the coalition size, so a single core evaluates thousands of neighbours per second
-(Table~\ref{tab:steps}). The CP-SAT-based methods search a richer neighbourhood per step but pay for building and
-solving a model at every step, which is why running them in parallel helps little.
+\paragraph{Why search wins here.} On static HeteroMRTA, \citet{dai2025heterogeneous}'s policy builds a plan in one
+event-driven pass of local single-robot decisions; more rollouts add diversity (gaining 3.6--5.1\% from 10 to 256 GPU
+samples) without repairing waiting bottlenecks or redundant coalitions. ALNS spends the same budget improving one plan
+via millions of exact moves: our representation stays deadlock-free and Eq.~\eqref{eq:insert} scores insertions in
+$O(|C_j|)$ time (Table~\ref{tab:steps}). CP-SAT variants search richer neighbourhoods per call but pay model-building
+and presolve overhead each step.
 
-\paragraph{Implications.} We do not claim that learning is the wrong tool for multi-robot coordination: a
-decentralised policy can react to events that a central plan cannot. But the static planning performance of
-learned policies should be measured against strong search at matched compute, on the same cores and with the CPU
-use reported. The published comparison missed plans \ConeBrlgainlo--\ConeBrlgainhi\% shorter, which a standard
-operations-research technique adapted to coalitions finds at the same budget, and mostly already on one core in 2\,s,
-with at most \ShareTwohi\% of the compute and without accelerators, which makes frequent replanning on a single
-core plausible (our timings are on server cores).
-
-\paragraph{Beyond static plans.} Real missions are dynamic: tasks are reported while the robots work, durations and
-travel times vary, robots fail and radio links drop (Figure~\ref{fig:overview}a, right). The benchmark and our
-confirmatory study consider the static case. In an exploratory study on development instances, ALNS repaired
-the current plan inside a dynamic version of the benchmark's simulator (tasks released over time, noisy durations and
-travel, robot failures, limited communication) whenever a new task or a failure became known, with a few hundred
-iterations on one core.
-This repair loop gave plans about 9\% shorter than the published policy run online and 8--12\% shorter than rolling
-repair with CP-LNS, but a rolling greedy rule with restarts at the same compute per event came within 1.5\%, short of
-the 3\% margin we had required in advance. We therefore make no claim for the dynamic case; the supplement describes
-the scenarios and the results.
+\paragraph{Implications and dynamic scenarios.} Decentralised policies address online events that centralised offline
+plans cannot. Our point is that static offline planning claims should be tested against strong search at matched
+compute with CPU use reported: on static HeteroMRTA, ALNS finds plans \ConeBrlgainlo--\ConeBrlgainhi\% shorter than the
+published RL policy at equal compute, and beats it across all eight settings in 2\,s on one core ($\le$\ShareTwohi\%
+CPU time, no accelerators). In an exploratory dynamic study on development instances (online task arrivals, noise,
+robot failures, limited communication; Figure~\ref{fig:overview}a, supplement), event-triggered 1-core ALNS repair beat
+online RL by $\sim$9\% and rolling CP-LNS by 8--12\%, but rolling greedy restarts came within 1.5\% (missing our
+pre-set 3\% gate); we therefore make no dynamic claim.
 
 \paragraph{Limitations.}
 \begin{itemize}
-\item \emph{Static, centralised planning.} We evaluate plans for fully known, static instances, as the benchmark
-  does. The RL policy is decentralised and reactive, which matters under uncertainty and with dynamic arrivals; the
-  confirmatory run does not cover such settings, and our exploratory dynamic study (above) supports no claim.
-\item \emph{One benchmark.} All instances come from one generator with Euclidean travel, one speed and a makespan
-  objective. We expect the representation to transfer to other objectives and travel models, but have not tested it.
-\item \emph{RL on CPU.} To match compute, the policy runs on the same CPU cores as every other method. On a GPU it
-  could draw more rollouts. It already draws \RLNlo{} to \RLNhi{} times the published number, which makes its plans
-  only \RLsamplegainlo--\RLsamplegainhi\% shorter than with ten rollouts.
-\item \emph{Unknown optimality gaps.} On 50 or more tasks no method proves optimality, and the certified bounds are
-  loose, so we report gaps to the best known plans and ratios between methods.
-\item \emph{Tuning.} ALNS was developed and tuned on development instances of the same generator. Every competitor with a
-  parameter was tuned per setting on the same instances, which favours the competitors.
-\item \emph{Pre-registration.} The dry run on the validation instances was known before the freeze, the test results of the
-  constructor and of the RL policy had been seen in an earlier phase, and the released test set of the benchmark
-  (not blind) was used to choose CTAS-D's solver. No ALNS or CP-SAT variant and no CTAS-D port ran on the test instances
-  before the freeze.
-\item \emph{Single host and seed.} All timed runs used one host and one seed per instance, method and budget. On
-  the validation instances, 52 cells measured on two different hosts agreed within 2\%.
-\item \emph{CTAS-D.} Our port solves the published model with an open solver on a time grid of $10^{-3}$ and counts
-  model building in the budget; it is not the benchmark paper's Gurobi run, although it beats that run on the
-  released 20-task instances.
+\item \emph{Scope: one RL policy, one static benchmark, offline setting.} We evaluate only \citet{dai2025heterogeneous}'s
+  policy on static Euclidean HeteroMRTA instances with uniform speed and makespan objective. Our ALNS is a centralised
+  offline planner, whereas the RL policy targets decentralised reactive execution (not tested here). Other learned
+  coalition schedulers (e.g.\ \citet{bichler2025sadcher}) solve different precedence-constrained variants and require a
+  common simulator and training protocol for fair comparison.
+\item \emph{Hardware and operators.} Confirmatory runs are CPU-only; while 256 CUDA GPU rollouts still trail 2\,s
+  1-core CPU ALNS by 16.1--23.0\% on 50-task dev instances, latency on modest-CPU plus GPU hardware remains open. Our
+  destroy operators act on task order/membership and rebuild coalitions via greedy earliest-arrival repair rather than
+  mutating coalitions directly in place.
+\item \emph{Bounds, protocol and CTAS-D\@.} Certified lower bounds remain loose on $\ge 50$ tasks (paired ratios do not
+  depend on them). Tuning on the development split favours per-setting-tuned competitors. Pre-registration disclosures:
+  validation dry runs and earlier-phase constructor/RL test results were known before freeze, and the released 20-task
+  test set chose CTAS-D's open solver; no ALNS, CP-SAT or CTAS-D run touched the 50--500-task test split before freeze.
+  Confirmatory runs used one host and seed per instance (52 validation cells agreed within 2\% on a second host; 5-seed
+  checks confirm stability). Our CTAS-D port uses CP-SAT on a $10^{-3}$ grid including model building (beating shipped
+  Gurobi runs at 20 tasks).
 \end{itemize}
+
+\paragraph{Future work.} Four directions follow within MRTA: (1)~hybrid planners using a learned policy to propose
+coalitions or orders scored by our exact $O(|C_j|)$ evaluator; (2)~dedicated coalition-level search operators mutating
+teams directly in place; (3)~quantifying fast single-core online repair latency after arrivals or failures; and
+(4)~evaluating modest-CPU plus GPU trade-offs and multiple learned MRTA planners under a shared simulator. Beyond
+multi-robot fleets, a promising direction is testing whether the same core pattern---combining exact $O(|C_j|)$
+incremental evaluation with lightweight anytime LNS---extends to structurally similar combinatorial scheduling problems
+in large-scale data and vector database systems, such as heterogeneous-node distributed scheduling, distributed query
+and execution planning, and low-latency schedule repair under node failures.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-On the HeteroMRTA benchmark, an adaptive large neighbourhood search over a deadlock-free coalition representation
-with exact linear-time insertion needs one core for 2\,s, at most \ShareTwohi\% of the competitors' CPU time, to beat
-every competitor on \Ctwoheld{} of 8 settings and the published reinforcement-learning policy on all 8. At equal
-compute it finds plans \ConeBrlgainlo--\ConeBrlgainhi\% shorter than that policy and
-\ConeBclasslo--\ConeBclasshi\% shorter than three CP-SAT-based methods and greedy restarts, while the exact MILP finds
-a plan for only \CtasSolved{} of \CtasRuns{} instances; all of it under a pre-registered protocol. We release all code and results as a baseline for future learned planners at matched budgets.
+For centralised offline planning on static HeteroMRTA, an ALNS over a deadlock-free minimal-cover representation with
+exact $O(|C_j|)$ insertion needs one core for 2\,s ($\le$\ShareTwohi\% of competitors' CPU time) to beat every tested
+competitor on \Ctwoheld{} of 8 settings and \citet{dai2025heterogeneous}'s RL policy on all 8. At equal compute it
+finds plans \ConeBrlgainlo--\ConeBrlgainhi\% shorter than that RL policy and \ConeBclasslo--\ConeBclasshi\% shorter
+than three CP-SAT methods and greedy restarts, while CTAS-D solves \CtasSolved{}/\CtasRuns{} instances, under a
+pre-registered protocol. Code, archival supplement, raw logs and an interactive replay demo are released as a
+compute-matched baseline.

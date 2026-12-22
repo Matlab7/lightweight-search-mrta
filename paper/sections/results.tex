@@ -4,75 +4,103 @@
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/ratios}
-\caption{How much shorter ALNS's plans are, left: than those of the strongest competitor in each setting (named;
-every other competitor is further behind), right: than those of the RL policy. The competitors run on 8 cores for
-$B_1$; ALNS on 1 core for 2\,s (hollow, at most \ShareTwohi\% of their CPU time) and on 8 cores for $B_1$
-(filled). Means over the 50 test instances; all differences are significant (Holm) except the one marked tie.
-CTAS-D mostly fails and is not shown; the supplement has every ratio with its confidence interval.}
+\caption{Percentage makespan reduction of ALNS vs.\ the strongest classical competitor per setting (left, named) and
+vs.\ the RL policy (right). Competitors run on 8 cores for $B_1$; ALNS on 1 core for 2\,s (hollow, $\le$\ShareTwohi\%
+of their CPU time) and 8 cores for $B_1$ (filled). Means over 50 test instances; all significant (Holm) except the
+marked tie. CTAS-D mostly fails (omitted); full ratios and CIs appear in the supplement.}
+\Description{Dumbbell chart across eight HeteroMRTA settings showing percentage makespan reduction of ALNS (1 core for 2 s and 8 cores for B1) relative to the strongest classical competitor and to the published RL policy.}
 \label{fig:ratios}
 \end{figure}
-
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/budget}
-\caption{Mean gap to the best known plan (\%) against the compute used (CPU-seconds = cores $\times$ wall-clock, log
-scale). Blue: ALNS on one core at 0.5, 1, 2\,s (hollow) and $B_1$, and on 8 cores at $B_1$ (filled, at $8 B_1$, dotted
-line). Horizontal lines: the competitors on 8 cores at $B_1$, the strongest one dark and named; the RL policy is off
-the scale (arrow, value shown) and CTAS-D is not shown. 50 test instances per setting.}
+\caption{Mean gap to the best known plan (\%) vs.\ compute (CPU-seconds = cores $\times$ wall-clock, log scale; 50 test
+instances/setting). For each of the 400 test instances, the best known plan is the lowest simulator-verified makespan
+observed in our campaign (reached by ALNS on all 400; tied by CP-SAT on 5 to numerical precision)---an empirical upper
+bound on the optimum; paired tests compare makespans directly. Blue: 1-core ALNS at 0.5, 1, 2\,s (hollow) and $B_1$,
+and 8-core ALNS at $B_1$ (filled, dotted line). Horizontal lines: 8-core competitors at $B_1$ (strongest dark); RL is
+off scale (arrow) and CTAS-D is omitted.}
+\Description{Eight-panel log-scale plot of mean percentage gap to the empirical best-known plan versus CPU-seconds across all eight HeteroMRTA settings, showing 1-core and 8-core ALNS curves dropping below all competitor horizontal levels.}
 \label{fig:budget}
 \end{figure*}
 
-\paragraph{One core, a fraction of the compute.} ALNS on one core for 2\,s, \ShareTwolo--\ShareTwohi\% of the CPU time
-of a competitor on 8 cores at $B_1$, is significantly better than every competitor at that full budget on \Ctwoheld{}
-of the \Ctwosettings{} settings (Figure~\ref{fig:ratios}, hollow; \Ctwosig{} of \Ctwotests{} tests); the exception is the
-setting of \Ctwofaillist. It beats the learned policy on all \CtwoRLheld{} settings, by \Ctworlgainlo--\Ctworlgainhi\%.
-Descriptively, it does so already in 0.5\,s (on \CtwoHalfRLheld{} settings), and at 1\,s and 0.5\,s it beats every
-competitor on \CtwoOneheld{} and \CtwoHalfheld{} settings. In Figure~\ref{fig:budget}, the one-core ALNS curve falls below the strongest competitor's level within a
-few CPU-seconds, while the competitors spend \CpuBonelo{} to \CpuBonehi. Eight workers instead of one improve ALNS at $B_1$ by only
-\Workersgainlo--\Workersgainhi\%: its advantage is per-core efficiency, not parallelism. Table~\ref{tab:methods} lists ALNS from 0.5\,s on one core
-to 8 cores: its gap shrinks as its compute grows, and from 2\,s on both ends of its range lie below those of
-every competitor.
+\paragraph{One core, a fraction of the compute.} ALNS on 1 core for 2\,s (\ShareTwolo--\ShareTwohi\% of a competitor's
+8-core $B_1$ CPU time) significantly beats every competitor on \Ctwoheld{} of \Ctwosettings{} settings
+(Figure~\ref{fig:ratios}, hollow; \Ctwosig{}/\Ctwotests{} tests; sole exception: \Ctwofaillist) and beats the RL policy
+on all \CtwoRLheld{} settings by \Ctworlgainlo--\Ctworlgainhi\%. Descriptively, it beats RL on all \CtwoHalfRLheld{}
+settings in 0.5\,s, and every competitor on \CtwoOneheld{} (1\,s) and \CtwoHalfheld{} (0.5\,s) settings. In
+Figure~\ref{fig:budget}, 1-core ALNS crosses below the strongest competitor within a few CPU-seconds while competitors
+spend \CpuBonelo--\CpuBonehi. Eight workers improve ALNS at $B_1$ by only \Workersgainlo--\Workersgainhi\%: its edge is
+per-core efficiency, not parallelism (Table~\ref{tab:methods}).
 
-\paragraph{Equal compute.} ALNS on 8 cores is better than every competitor at the same budget $B_1$ on
-\ConeBheld{} of the \ConeBsettings{} settings (Figure~\ref{fig:ratios}, filled): \ConeBsig{} of the \ConeBtests{} tests are
-significant after Holm's correction (largest adjusted $p = \ConeBmaxp$), and ALNS gives the shorter plan in
-\ConeBwon{} of the \ConeBpairs{} paired runs. Its plans are \ConeBclasslo--\ConeBclasshi\% shorter than those of the
-three CP-SAT-based methods and greedy restarts, and \ConeBrlgainlo--\ConeBrlgainhi\% shorter than those of the RL
-policy.
-The pre-registered decision rule (at least six of the eight settings) therefore \ConeBverdict. With twice the budget, $2B_1$, ALNS stays ahead of parallel CP-LNS, CP-SAT full
-model and greedy restarts in \ConeBBheld{} of \ConeBBsettings{} settings (\ConeBBsig{} of \ConeBBtests{} tests
-significant, plans \ConeBBclasslo--\ConeBBclasshi\% shorter).
+\paragraph{Equal compute.} On 8 cores at $B_1$, ALNS beats every competitor on all \ConeBheld{} settings
+(Figure~\ref{fig:ratios}, filled; \ConeBsig{}/\ConeBtests{} tests significant, max Holm $p = \ConeBmaxp$; wins
+\ConeBwon{}/\ConeBpairs{} pairs), with plans \ConeBclasslo--\ConeBclasshi\% shorter than CP-SAT methods and greedy
+restarts and \ConeBrlgainlo--\ConeBrlgainhi\% shorter than RL; the pre-registered rule ($\ge 6$/8) \ConeBverdict. At
+$2B_1$, ALNS wins all \ConeBBsig{}/\ConeBBtests{} pre-registered tests against parallel CP-LNS, CP-SAT full and greedy
+restarts (\ConeBBclasslo--\ConeBBclasshi\% shorter).
 
 \input{tables/methods}
 
-\paragraph{Parallelism does not rescue CP-SAT.} CP-LNS uses only \Cpucpsatlo--\Cpucpsathi\% of its 8 cores
-(Table~\ref{tab:methods}), because building each subproblem is serial between the multi-threaded solver calls.
-Parallel CP-LNS keeps all cores busy (\Cpupcpsatlo--\Cpupcpsathi\%) and makes many more solver calls
-(Table~\ref{tab:steps}), but it is not clearly better: the ratio ALNS / competitor is \ConeBpcpsatlo--\ConeBpcpsathi{}
-against the parallel version and \ConeBcpsatlo--\ConeBcpsathi{} against the single search. CP-SAT's own search on the
-full model does no better (\ConeBcpfulllo--\ConeBcpfullhi): on the larger instances it rarely improves on the greedy
-plan it starts from (in tuning, it ended with that plan on 13 of 16 instances with 200 or 500 tasks). Shorter solver
-calls do not help either: with 200 tasks, calls of 0.5\,s or less spent their time building and presolving the
-subproblem and never improved the plan in our tuning runs.
+\paragraph{CP-SAT variants and CTAS-D} CP-LNS uses \Cpucpsatlo--\Cpucpsathi\% of 8 cores (Table~\ref{tab:methods}) due
+to serial subproblem construction. Parallel CP-LNS saturates all cores (\Cpupcpsatlo--\Cpupcpsathi\%) with far more
+calls (Table~\ref{tab:steps}), yet ALNS/competitor ratios barely change (\ConeBpcpsatlo--\ConeBpcpsathi{} vs.\
+\ConeBcpsatlo--\ConeBcpsathi{}). CP-SAT full model (\ConeBcpfulllo--\ConeBcpfullhi) rarely improves its greedy warm
+start at 200--500 tasks (stuck on 13/16 tuning runs), and shorter CP-SAT calls ($\le 0.5$\,s at 200 tasks) spend their
+budget building/presolving. CTAS-D solves only \CtasSolved{}/\CtasRuns{} test instances up to 200 tasks within $B_1$,
+matching the published Gurobi picture \cite{dai2025heterogeneous}.
 
-\paragraph{The exact MILP.} CTAS-D finds a plan within $B_1$ for \CtasSolved{} of the \CtasRuns{} test instances with
-up to 200 tasks (Table~\ref{tab:methods}). This matches the published picture, where Gurobi solved few instances of most
-50-task settings within an hour \cite{dai2025heterogeneous}: the MILP is a strong method on 20 tasks, where our port
-beats the shipped Gurobi solutions, but not a competitor at this scale.
+\paragraph{Why the RL policy trails greedy restarts.} Despite completing \RLNlo--\RLNhi$\times$ the published rollouts,
+RL ends \Gaprllo--\Gaprlhi\% above best known plans, and greedy restarts alone beat it by \RestartsRLlo--\RestartsRLhi\%.
+Archived test routes explain both \emph{where} and \emph{why} (Table~\ref{tab:rl-diag}; full 8-setting table in the
+supplement). On the 249/250 five-50-task pairs where both finished on time, RL averages 31.76 vs.\ 26.41 for greedy;
+on the last robot home, the 5.35-unit gap splits into +2.95 teammate wait, +2.28 travel and +0.11 service (RL worse on
+wait and travel in every setting). Across all 8 settings (393/400 pairs), the 7.86-unit gap (43.42 vs.\ 35.56) is +5.34
+wait and +3.12 travel ($-0.60$ service). Three mechanisms of single-robot event-driven dispatch drive this deficit:
+(1)~\emph{Redundant coalitions}: free robots join uncovered tasks individually, so an earlier robot becomes redundant
+when a multi-skill teammate arrives later; across the five multi-skill settings ($n{=}244$), 46.4\% of RL tasks have
+non-minimal coalitions (mean size 3.24 vs.\ 2.73 for greedy; pruning lowers RL to 2.60), inflating fleet service by
+19\% and travel by 45\%.
+(2)~\emph{Uncoordinated arrivals}: across all 393 pairs, RL's mean intra-coalition arrival spread is $1.67\times$
+greedy's (2.07 vs.\ 1.42) and fleet wait is $1.99\times$ higher. Keeping RL's task start order and rebuilding teams by
+earliest-arrival minimal covers cuts mean makespan from 43.42 to 40.82 (and on 25-robot 50-task validation runs from
+36.70 to 35.31 in single-skill and 45.02 to 41.69 in multi-skill).
+(3)~\emph{Myopic task selection and throughput}: even one deterministic pass of our task-centric list scheduler (zero
+restarts) beats 8-core $B_1$ RL on 337/393 test instances (mean 38.29 vs.\ 43.42) by avoiding tasks whose missing
+traits are distant; greedy restarts then explores 18k--93k insertion/dispatch plans vs.\ 40--187 RL rollouts.
 
-\paragraph{The learned policy.} The RL policy ends \Gaprllo--\Gaprlhi\% above the best known plans, although it
-completes \RLNlo{} to \RLNhi{} times the published number of rollouts. Greedy restarts alone give plans
-\RestartsRLlo--\RestartsRLhi\% shorter (ratio of means): a careful construction with restarts already closes much of
-the gap to the learned policy, and search closes the rest.
+\input{tables/rl_diag}
 
-\paragraph{How good are the plans?} The best known plans come from ALNS runs. On the \RefValInstances{} validation
-instances with 50 or more tasks, parallel CP-LNS and CP-SAT full model run for 300\,s on 8 cores (10 to 20 times the
-compute of $B_1$) never matched the best ALNS-derived plan and ended \RefValFreelo--\RefValFreehi\% longer per setting. CP-SAT's certified lower bounds remain
-\RefValBoundlo--\RefValBoundhi\% below the best known plans, so the distance to the optimum is unknown; the paired
-ratios do not depend on it.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/seed_variability}
+\caption{Exploratory solver seed variability across five seeds at 2\,s on one pinned core (validation instances 0--9,
+25 robots and 50 tasks; distinct from the across-instance test CIs). Boxes show quartiles and medians; dots show
+individual seeds. $\text{ALNS} < \text{greedy} < \text{RL}$ held in all 100/100 instance--seed pairs.}
+\Description{Two-panel per-instance boxplot comparing makespan across five solver seeds at 2 seconds on one CPU core for ALNS, greedy restarts, and the RL policy on ten validation instances of single-skill binary and multi-skill additive settings.}
+\label{fig:seeds}
+\end{figure*}
 
-\paragraph{Execution.} \LateBone{} of the \RunsBone{} runs on 8 cores at $B_1$ overran their budget and were scored
-at the budget as pre-registered (\LateRL{} of the RL policy, which then counts as a failure); scoring them by their final
-plan instead, ALNS's plans are \Sensrlgainlo--\Sensrlgainhi\% shorter than the RL policy's. Jobs with more than 40\%
-throttled CPU periods were re-run and left out.
+\paragraph{Short budgets, seed variability and GPU rollouts (exploratory).} On 10 validation instances $\times$ 5 seeds
+of two 25-robot 50-task settings (1 pinned core; Figure~\ref{fig:seeds}, supplement), matching ALNS to the wall time of
+1 or 2 RL rollouts (50 runs/row) gives RL vs.\ ALNS means of 37.49 vs.\ 28.30 (0.80\,s) and 36.70 vs.\ 28.03 (1.61\,s)
+in single-skill, and 45.82 vs.\ 32.31 (0.99\,s) and 45.02 vs.\ 31.88 (1.99\,s) in multi-skill. At a fixed 2\,s on 1
+core, $\text{ALNS} < \text{greedy} < \text{RL}$ held in 100/100 pairs (means 27.98/29.96/36.70 and 31.74/34.78/45.22),
+with median within-instance seed SDs 0.40/0.27/0.89 and 0.43/0.33/1.31 (distinct from across-instance test CIs). On 5
+multi-skill validation instances (8 cores), raising budget from 5\,s to 16.34\,s moved means from 42.6 to 41.5 (RL),
+34.8 to 34.7 (greedy), 35.4 to 34.6 (CP-LNS) and 31.4 to 31.1 (ALNS); at 2\,s all 5 RL runs hit the 200 penalty (budget
+curves in supplement). On all five 50-task development settings (100 instances), 256 CUDA GPU rollouts cut RL makespan
+by 3.6--5.1\% over 10 rollouts, while 2\,s 1-core CPU ALNS (3-seed mean) still gives 16.1--23.0\% shorter plans (25
+multi-skill robots: 49.55 at 10, 47.03 at 256, 36.68 for ALNS).
+
+\paragraph{Ablations and reference quality.} On the 200-task dev setting at $B_1$ (1 worker), replacing the construction
+portfolio with random-order insertion raised makespan by 3.4\% (95\% CI 2.2--4.7\%) and dropping start-time re-sorting
+by 2.9\% (2.2--3.6\%). In exploratory leave-one-out checks on 10 multi-skill validation instances at 50 and 200 tasks
+(1 core, 2\,s), omitting any of the six destroy/exchange moves raised makespan by +0.13\% to +0.99\% (critical
++0.95\%/+0.73\%, tail exchange +0.99\%/+0.20\%); omitting repair rules shifted it by $-0.82\%$ to $+0.35\%$; and
+halving the 64-position cap, doubling $q_{\max}$ or halving the 20\% noise stayed within $\pm 0.6\%$ (supplement). On
+\RefValInstances{} validation instances, 300-s 8-core CP-SAT references never matched ALNS
+(\RefValFreelo--\RefValFreehi\% longer); certified lower bounds sit \RefValBoundlo--\RefValBoundhi\% below best known
+plans. Only \LateBone{}/\RunsBone{} test runs at $B_1$ overran (\LateRL{} RL); scoring their final plans instead still
+leaves ALNS \Sensrlgainlo--\Sensrlgainhi\% ahead of RL.

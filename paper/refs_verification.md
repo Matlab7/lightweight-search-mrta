@@ -65,6 +65,8 @@ zbMATH Open, DataCite, arXiv, and the official proceedings or project pages were
 - `accorsi2022guidelines`: https://api.crossref.org/works/10.1016/j.orl.2022.01.018 confirms Accorsi, Lodi, Vigo; title; Operations Research Letters 50(2):229-234, 2022; DOI. The abstract was checked to confirm the paper is on point: it gives guidelines for evaluating ML approaches to VRP against OR heuristics.
 - `kashino2020aerial`: https://api.crossref.org/works/10.1007/s10846-019-01105-y confirms Kashino, Nejat, Benhabib; title; J. Intelligent & Robotic Systems 99(1):147-163; DOI. (c) The paper was published online 2019-11-22 in issue 99(1) of July 2020. The bib uses 2020, the issue year, and Crossref's "issued" field says 2019.
 - `kirkpatrick1983optimization`: https://api.crossref.org/works/10.1126/science.220.4598.671 confirms Kirkpatrick, Gelatt, Vecchi; title; Science 220(4598):671-680, 1983; DOI. The "Jr." suffix for C. D. Gelatt follows the original byline, as reproduced in the MIT Press reprint record https://api.crossref.org/works/10.7551/mitpress/4943.003.0034. The AAAS record omits it.
+- `pereira2024approach`: Checked 2026-12-22 via https://api.crossref.org/works/10.1109/TITS.2024.3386457. Confirms Vítor G. Pereira, Omir C. Alves-Junior, Fabiano Baldo; title; IEEE Transactions on Intelligent Transportation Systems 25(7):8148-8157, 2024; DOI.
+- `voigt2025review`: Checked 2026-12-22 via https://api.crossref.org/works/10.1016/j.ejor.2024.05.033. Confirms Stefan Voigt; title; European Journal of Operational Research 322(2):357-375, 2025; DOI.
 
 ## Could not verify (left out)
 

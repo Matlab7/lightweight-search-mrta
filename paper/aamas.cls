@@ -820,7 +820,7 @@
 \AtEndDocument{\if@undescribed@images
   \ClassWarningNoLine{\@classname}{Some images may lack
     descriptions.\MessageBreak
-  ACM is committed to complying with the upcoming US ADA
+  IFAAMAS is committed to complying with the upcoming US ADA
   https://accessiblyapp.com/accessibility-compliance/ada/ and European
   Accessibility Act
   (EAA) https://accessiblyapp.com/accessibility-compliance/eaa/
@@ -1717,18 +1717,39 @@
     is obsolete.  ACM no longer prints the price in bibstrip.}}
 \def\acmSubmissionID#1{\def\@acmSubmissionID{#1}}
 \acmSubmissionID{}
-%\def\doi#1{\def\@doi{10.65109/#1}} % ifaamas
-%\doi{} % ifaamas
-% \def\@doi{} % ifaamas
-% \def\doi#1{ % ifaamas
-%   \if\relax\detokenize{#1}\relax % ifaamas
-%     \def\@doi{} % ifaamas
-%   \else % ifaamas
-%     \def\@doi{10.65109/#1} % ifaamas
-%   \fi % ifaamas
-% } % ifaamas
+\def\@doi{} % ifaamas
+\def\doi#1{% ifaamas
+  \ifblank{#1}{\def\@doi{}}{\def\@doi{10.65109/#1}}}% ifaamas
+\AtBeginDocument{% ifaamas
+  \ifx\@aamas@acmDOIarg\@empty\else
+    \ifx\@doi\@empty
+      \let\@tempa\@aamas@acmDOIarg
+      \IfSubStr{\@tempa}{10.65109/}{\StrBehind{\@tempa}{10.65109/}[\@tempa]}{}%
+      \edef\@doi{10.65109/\@tempa}%
+      \ClassWarningNoLine{\@classname}{DOI given with \string\acmDOI\space
+        instead of \string\doi: using \@doi}%
+    \else
+      \ClassWarningNoLine{\@classname}{Both \string\doi\space and
+        \string\acmDOI\space are set: ignoring \string\acmDOI}%
+    \fi
+  \fi
+  \ifx\@doi\@empty
+    \ClassWarningNoLine{\@classname}{Missing DOI: \string\doi\space is
+      empty or not set}%
+  \fi}% ifaamas
 \def\@submissionType{} % ifaamas
+\newif\if@aamas@validSubmissionType % ifaamas
+\def\@aamas@checkSubmissionType#1#2{% ifaamas
+  \ifstrequal{#1}{#2}{\global\@aamas@validSubmissionTypetrue}{}}% ifaamas
 \def\submissionType#1{% ifaamas
+  \global\@aamas@validSubmissionTypefalse
+  \forcsvlist{\@aamas@checkSubmissionType{#1}}{%
+    Research Paper Track,AAAI Track,Demonstration Track,%
+    Blue Sky Ideas Track,JAAMAS Track,Doctoral Consortium}%
+  \if@aamas@validSubmissionType\else
+    \ClassError{\@classname}{Invalid \string\submissionType\space
+      `\detokenize{#1}'}{}%
+  \fi
   \gdef\@submissionType{#1}%
   \ifstrequal{#1}{Research Paper Track}{%
     \gdef\@subtitle{}%
@@ -1740,6 +1761,11 @@
 \acmISBN{978-x-xxxx-xxxx-x/YYYY/MM}
 \def\acmDOI#1{\def\@acmDOI{#1}}
 \acmDOI{10.1145/nnnnnnn.nnnnnnn}
+\def\@aamas@acmDOIarg{} % ifaamas
+\def\acmDOI#1{% ifaamas: authors must leave \acmDOI empty and use \doi;
+  % a non-empty \acmDOI is redirected to \doi (see \AtBeginDocument above)
+  \def\@acmDOI{}%
+  \ifblank{#1}{\def\@aamas@acmDOIarg{}}{\def\@aamas@acmDOIarg{#1}}}% ifaamas
 \newlength\@ACM@badge@width
 \setlength\@ACM@badge@width{3pc}
 \newlength\@ACM@title@width
@@ -2280,7 +2306,7 @@
               \ifx\@acmISBN\@empty\else\dots\$ACM~ISBN~\@acmISBN\\\fi %ifaamas
               %\ifx\@acmDOI\@empty\else\@formatdoi{\@acmDOI}\fi %ifaamas
               %\ifx\@doi\@empty\else\@formatdoi{\@doi}\fi %ifaamas
-              %\@formatdoi{\@doi}% ifaamas added in 2026 by Rafael C. Cardoso as publication chair
+              \ifx\@doi\@empty\else\@formatdoi{\@doi}\fi% ifaamas added in 2026 by Rafael C. Cardoso as publication chair
             \fi
           \fi
         \fi
@@ -2918,7 +2944,7 @@
     \fi
   \fi
   % \ifx\@acmDOI\@empty\else\@formatdoi{\@acmDOI}\fi %ifaamas
-  % \ifx\@doi\@empty\else\@formatdoi{\@doi}\fi %ifaamas added in 2026 by Rafael C. Cardoso as publication chair
+  \ifx\@doi\@empty\else\@formatdoi{\@doi}\fi %ifaamas added in 2026 by Rafael C. Cardoso as publication chair
 \par\egroup}
 \def\@printendtopmatter{%
   \let\@vspace\@vspace@orig
