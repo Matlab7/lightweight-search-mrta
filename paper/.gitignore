@@ -7,6 +7,7 @@
 *.build.log
 *.pdf
 !by.pdf
+!main.pdf
 !supplement.pdf
 !figures/*.pdf
 figures/overview_preview.png

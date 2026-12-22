@@ -4,6 +4,7 @@
 
 **Authors:** Doohyun Cho ([ORCID](https://orcid.org/0000-0001-6237-0072)), Woo-Cheol Lee ([ORCID](https://orcid.org/0000-0003-1308-2319)) — *Dnotitia, Inc., Seoul, Republic of Korea*
 
+- **Paper (Camera-Ready PDF):** [`paper/main.pdf`](paper/main.pdf)
 - **Interactive Mission Replay Demo:** [https://matlab7.github.io/lightweight-search-mrta/](https://matlab7.github.io/lightweight-search-mrta/)
 - **Archival Supplementary Material (PDF):** [`paper/supplement.pdf`](paper/supplement.pdf)
 - **Frozen Pre-Registration:** [`docs/prereg-phase1.md`](docs/prereg-phase1.md)
@@ -34,7 +35,7 @@ We study centralised offline planning on the static **HeteroMRTA** benchmark (up
 | `tests/` | Unit and integration tests against the benchmark simulator |
 | `docs/prereg-phase1.md` | Frozen pre-registration written prior to the confirmatory test run |
 | `docs/results/` | Aggregated campaign summaries, statistical reports, and best-known plans |
-| `paper/` | Camera-ready LaTeX sources (`main.tex`, `supplement.tex`), figures, tables, and `supplement.pdf` |
+| `paper/` | Camera-ready LaTeX sources (`main.tex`, `supplement.tex`), figures, tables, `main.pdf`, and `supplement.pdf` |
 | `demo/` | Static web bundle (`demo/site/`) and builder (`demo/build_demo.py`) for the interactive GitHub Pages replay |
 | `third_party/heteromrta_numpy2.patch` | Compatibility patch for running the public HeteroMRTA simulator on NumPy 2 |
 
