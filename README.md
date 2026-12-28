@@ -5,7 +5,7 @@
 **Authors:** Doohyun Cho ([ORCID](https://orcid.org/0000-0001-6237-0072)), Woo-Cheol Lee ([ORCID](https://orcid.org/0000-0003-1308-2319)) — *Dnotitia, Inc., Seoul, Republic of Korea*
 
 - **Paper (Camera-Ready PDF):** [`paper/main.pdf`](paper/main.pdf)
-- **Interactive Mission Replay Demo:** [https://matlab7.github.io/lightweight-search-mrta/](https://matlab7.github.io/lightweight-search-mrta/)
+- **Project Page (Films, Interactive Mission Replay, Results):** [https://matlab7.github.io/lightweight-search-mrta/](https://matlab7.github.io/lightweight-search-mrta/)
 - **Archival Supplementary Material (PDF):** [`paper/supplement.pdf`](paper/supplement.pdf)
 - **Frozen Pre-Registration:** [`docs/prereg-phase1.md`](docs/prereg-phase1.md)
 - **OpenReview:** [https://openreview.net/forum?id=zB00lNwMGG](https://openreview.net/forum?id=zB00lNwMGG)
@@ -36,7 +36,7 @@ We study centralised offline planning on the static **HeteroMRTA** benchmark (up
 | `docs/prereg-phase1.md` | Frozen pre-registration written prior to the confirmatory test run |
 | `docs/results/` | Aggregated campaign summaries, statistical reports, and best-known plans |
 | `paper/` | Camera-ready LaTeX sources (`main.tex`, `supplement.tex`), figures, tables, `main.pdf`, and `supplement.pdf` |
-| `demo/` | Static web bundle (`demo/site/`) and builder (`demo/build_demo.py`) for the interactive GitHub Pages replay |
+| `demo/` | Project page served by GitHub Pages (`demo/site/`), builder of its data (`demo/build_data.py`), and the source of its films (`demo/film/`) |
 | `third_party/heteromrta_numpy2.patch` | Compatibility patch for running the public HeteroMRTA simulator on NumPy 2 |
 
 ---
@@ -88,4 +88,4 @@ bash paper/build.sh
 
 ## License
 
-Code and documentation in this repository are released under the [MIT License](LICENSE). Third-party benchmark dependencies (e.g., HeteroMRTA under Apache-2.0) and Tabler icons (MIT, see `paper/figures/icons/tabler/LICENSE`) retain their respective licenses.
+Code and documentation in this repository are released under the [MIT License](LICENSE). Third-party benchmark dependencies (e.g., HeteroMRTA under Apache-2.0) and Tabler icons (MIT, see `paper/figures/icons/tabler/LICENSE`) retain their respective licenses, as do the two dependencies bundled with the project page: three.js (MIT, see `demo/site/vendor/three.LICENSE`) and the Jost typeface (SIL Open Font License 1.1, see `demo/site/fonts/jost.OFL.txt`).

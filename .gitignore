@@ -15,3 +15,4 @@ pilots/*/_snap/
 pilots/*/out/
 .omc/
 !demo/site/data/
+!demo/film/data/
