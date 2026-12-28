@@ -107,6 +107,7 @@ export async function mount(root, { calm = false } = {}) {
     stage.cam.pos.set(Math.sin(yaw) * Math.cos(S.tilt) * far, Math.max(1.2, Math.sin(S.tilt) * far), Math.cos(yaw) * Math.cos(S.tilt) * far);
     stage.cam.fov = fov; stage.camera.near = stage.mirrorCam.near = far * .02; // from far away, light on the ground needs the depth precision
     stage.focus.set(0, 0, 0); stage.shadowRadius = (o.size + o.gap) * .62; stage.fog = [far * 1.5, .5 / far];
+    stage._light(0, 0); // the lamps ask how dark it is: a jump in time while paused draws only one picture
     M.forEach((m, i) => {
       const done = t >= plans[i].makespan, s = m.stats(t);
       m.update(t, clock);
