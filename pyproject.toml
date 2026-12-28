@@ -1,7 +1,7 @@
 [project]
 name = "mrta-search"
 version = "0.0.1"
-description = "Lightweight adaptive large neighbourhood search for offline heterogeneous multi-robot task allocation (AAMAS 2027)"
+description = "Lightweight Search Beats Exact Solvers and Learned Policies in Heterogeneous Multi-Robot Task Allocation (AAMAS 2027)"
 requires-python = ">=3.12"
 dependencies = ["numpy>=1.26", "scipy>=1.14"]
 

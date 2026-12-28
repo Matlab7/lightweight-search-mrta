@@ -1,4 +1,4 @@
-# Lightweight Adaptive Large Neighbourhood Search for Offline Heterogeneous Multi-Robot Task Allocation
+# Lightweight Search Beats Exact Solvers and Learned Policies in Heterogeneous Multi-Robot Task Allocation
 
 **Proceedings of AAMAS 2027 (Research Paper Track)**
 
@@ -73,7 +73,7 @@ bash paper/build.sh
 
 ```bibtex
 @inproceedings{cho2027lightweight,
-  title     = {Lightweight Adaptive Large Neighbourhood Search for Offline Heterogeneous Multi-Robot Task Allocation},
+  title     = {Lightweight Search Beats Exact Solvers and Learned Policies in Heterogeneous Multi-Robot Task Allocation},
   author    = {Cho, Doohyun and Lee, Woo-Cheol},
   booktitle = {Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027)},
   year      = {2027},
