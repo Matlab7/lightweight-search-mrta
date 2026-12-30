@@ -36,7 +36,7 @@ We study centralised offline planning on the static **HeteroMRTA** benchmark (up
 | `docs/prereg-phase1.md` | Frozen pre-registration written prior to the confirmatory test run |
 | `docs/results/` | Aggregated campaign summaries, statistical reports, and best-known plans |
 | `paper/` | Camera-ready LaTeX sources (`main.tex`, `supplement.tex`), figures, tables, `main.pdf`, and `supplement.pdf` |
-| `demo/` | Project page served by GitHub Pages (`demo/site/`), builder of its data (`demo/build_data.py`), and the source of its films (`demo/film/`) |
+| `demo/` | Project page served by GitHub Pages (`demo/site/`), builder of its data (`demo/build_data.py`), and the source of its films and their soundtrack (`demo/film/`) |
 | `third_party/heteromrta_numpy2.patch` | Compatibility patch for running the public HeteroMRTA simulator on NumPy 2 |
 
 ---
@@ -88,4 +88,4 @@ bash paper/build.sh
 
 ## License
 
-Code and documentation in this repository are released under the [MIT License](LICENSE). Third-party benchmark dependencies (e.g., HeteroMRTA under Apache-2.0) and Tabler icons (MIT, see `paper/figures/icons/tabler/LICENSE`) retain their respective licenses, as do the two dependencies bundled with the project page: three.js (MIT, see `demo/site/vendor/three.LICENSE`) and the Jost typeface (SIL Open Font License 1.1, see `demo/site/fonts/jost.OFL.txt`).
+Code and documentation in this repository are released under the [MIT License](LICENSE). Third-party benchmark dependencies (e.g., HeteroMRTA under Apache-2.0) and Tabler icons (MIT, see `paper/figures/icons/tabler/LICENSE`) retain their respective licenses, as do the two dependencies bundled with the project page: three.js (MIT, see `demo/site/vendor/three.LICENSE`) and the Jost typeface (SIL Open Font License 1.1, see `demo/site/fonts/jost.OFL.txt`). The soundtrack of its films was rendered with the MuseScore General soundfont (MIT; FluidR3 by Frank Wen, adapted by Michael Cowgill and S. Christian Collins) and the synthetic voice Kokoro-82M (Apache-2.0).

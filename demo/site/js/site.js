@@ -22,7 +22,7 @@ const films = $$('video[data-film]').map(video => {
   video.addEventListener('play', show); video.addEventListener('pause', show); show();
   const caption = $('figcaption', video.parentElement);
   if (caption) {
-    caption.append(f.toggle, button('round', 'expand', 'Watch the story from here on the full screen', () => theatre.open(f.name)));
+    caption.append(f.toggle, button('round', 'expand', 'Watch the story from here on the full screen, with sound', () => theatre.open(f.name)));
     video.addEventListener('click', () => f.toggle.click());
   } else video.after(f.toggle);
   return f;
@@ -39,11 +39,14 @@ const watch = new IntersectionObserver(list => {
   settle();
 }, { threshold: [0, .2, .46, .6, .8, 1] });
 
-// ---- the story: every chapter one after the other ------------------------------------------------------------------
+// ---- the story: every chapter one after the other, along one track with voice, music and effects -------------------
 const theatre = {
-  on: false, at: 0,
+  on: false, at: 0, sound: true,
   chapters: $$('.step').map(s => ({ film: s.id, title: $('h2', s).textContent, dur: +s.dataset.seconds })),
   build() {
+    this.chapters.reduce((t, c) => (c.start = t) + c.dur, 0);
+    this.track = Object.assign(new Audio('audio/story.m4a'), { preload: 'auto' });
+    try { this.sound = localStorage.sound !== 'off'; } catch {}
     const d = this.box = document.createElement('dialog');
     d.className = 'theatre'; d.setAttribute('aria-label', 'The story in nine films');
     d.innerHTML = '<div class="booth"><div class="screen"><video muted playsinline></video><video muted playsinline></video></div><div class="deck"><div class="marks"></div><div class="deck-row"></div></div></div>';
@@ -58,23 +61,26 @@ const theatre = {
     $('.marks', d).append(...this.marks);
     this.title = document.createElement('p'); this.title.setAttribute('aria-live', 'polite');
     this.toggle = button('round', 'pause', 'Pause', () => this.flip());
-    $('.deck-row', d).append(button('round', 'prev', 'Previous chapter', () => this.go(this.at - 1)), this.toggle, button('round', 'next', 'Next chapter', () => this.go(this.at + 1)),
+    this.speaker = button('round', 'sound', '', () => { this.hear(!this.sound); try { localStorage.sound = this.sound ? 'on' : 'off'; } catch {} });
+    $('.deck-row', d).append(button('round', 'prev', 'Previous chapter', () => this.go(this.at - 1)), this.toggle, button('round', 'next', 'Next chapter', () => this.go(this.at + 1)), this.speaker,
       this.title, button('round', 'expand', 'Full screen', () => document.fullscreenElement ? document.exitFullscreen() : booth.requestFullscreen ? booth.requestFullscreen() : this.pair[0].webkitEnterFullscreen?.()), button('round', 'close', 'Close', () => d.close()));
     this.pair.forEach(v => {
       v.addEventListener('ended', () => { if (v === this.pair[0]) this.at + 1 < this.chapters.length ? this.go(this.at + 1) : v.pause(); });
       v.addEventListener('click', () => this.flip());
-      for (const k of ['play', 'pause']) v.addEventListener(k, () => { const p = this.pair[0].paused; face(this.toggle, p ? 'play' : 'pause', p ? 'Play' : 'Pause'); });
+      for (const k of ['play', 'pause']) v.addEventListener(k, () => { const p = this.pair[0].paused; face(this.toggle, p ? 'play' : 'pause', p ? 'Play' : 'Pause'); this.follow(); });
     });
     d.addEventListener('keydown', e => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (step) { e.preventDefault(); this.go(this.at + step); } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); this.flip(); }
     });
-    d.addEventListener('close', () => { this.on = false; if (document.fullscreenElement) document.exitFullscreen(); this.pair.forEach(v => v.pause()); document.documentElement.style.overflow = ''; document.getElementById(this.chapters[this.at].film).scrollIntoView({ behavior: 'instant' }); settle(); });
+    d.addEventListener('close', () => { this.on = false; if (document.fullscreenElement) document.exitFullscreen(); this.pair.forEach(v => v.pause()); this.track.pause(); document.documentElement.style.overflow = ''; document.getElementById(this.chapters[this.at].film).scrollIntoView({ behavior: 'instant' }); settle(); });
     document.body.append(d);
+    this.hear(this.sound);
   },
   open(film) {
     if (!this.box) this.build();
-    this.on = true; films.forEach(f => f.video.pause());
+    this.on = true; if (this.sound) this.track.play().catch(() => {}); // Safari lets a track play later only if it was started by a click
+    films.forEach(f => f.video.pause());
     document.documentElement.style.overflow = 'hidden';
     this.box.showModal(); this.toggle.focus({ focusVisible: false });
     this.go(Math.max(0, this.chapters.findIndex(c => c.film === film)));
@@ -87,15 +93,36 @@ const theatre = {
     if (!now.src.endsWith(src)) now.src = src;
     now.currentTime = 0; now.classList.add('on'); next.classList.remove('on'); next.pause();
     now.play().catch(() => {});
+    const a = this.track, t = this.chapters[i].start;
+    if (this.sound && Math.abs(a.currentTime - t) > .4) a.currentTime = t;
+    this.wait = this.sound && (a.readyState < 3 || a.seeking) ? performance.now() + 3000 : 0; // the first words must not be lost while the track loads
+    if (this.wait) now.pause();
     this.title.textContent = this.chapters[i].title;
     this.marks.forEach((m, k) => k === i ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'));
     const after = this.chapters[i + 1];
     if (after) setTimeout(() => { if (this.at === i) { next.preload = 'auto'; next.src = file(after.film); } }, 1500);
   },
-  flip() { const v = this.pair[0]; v.paused ? v.play().catch(() => {}) : v.pause(); },
+  flip() { this.wait = 0; const v = this.pair[0]; v.paused ? v.play().catch(() => {}) : v.pause(); },
+  hear(on) {
+    this.sound = on;
+    face(this.speaker, on ? 'sound' : 'mute', on ? 'Turn the sound off' : 'Turn the sound on');
+    this.follow();
+  },
+  follow() { // a jump in the track would be heard, a film that runs a little faster is not seen: the film keeps up with the track
+    const a = this.track, v = this.pair[0], ahead = a.currentTime - this.chapters[this.at].start - v.currentTime, off = Math.abs(ahead);
+    if (v.ended || a.seeking) return; // the last chord may ring on
+    if (!this.on || !this.sound || v.paused || (v.readyState < 3 && off > .25)) { a.pause(); v.playbackRate = 1; return; }
+    if (v.readyState < 3 || (a.readyState < 3 && !a.paused)) return;
+    if (off > .4) a.currentTime = this.chapters[this.at].start + v.currentTime;
+    if (a.paused) a.play().catch(e => { if (e.name !== 'AbortError') this.hear(false); });
+    if (off > .4 || off < .02) v.playbackRate = 1; else if (off > .07) v.playbackRate = ahead > 0 ? 1.08 : .92;
+  },
   tick() {
     if (!this.on) return;
-    const v = this.pair[0], p = v.duration ? v.currentTime / v.duration * 100 : 0;
+    this.follow();
+    const v = this.pair[0], a = this.track;
+    if (this.wait && ((a.readyState > 2 && !a.seeking) || a.error || performance.now() > this.wait)) { this.wait = 0; v.play().catch(() => {}); }
+    const p = v.duration ? v.currentTime / v.duration * 100 : 0;
     this.marks.forEach((m, k) => m.firstChild.style.setProperty('--p', `${k < this.at ? 100 : k > this.at ? 0 : p}%`));
     requestAnimationFrame(() => this.tick());
   },
@@ -103,7 +130,11 @@ const theatre = {
 $$('[data-story]').forEach(b => b.addEventListener('click', () => theatre.open(b.dataset.story)));
 
 films.forEach(f => watch.observe(f.video));
-document.addEventListener('visibilitychange', settle);
+document.addEventListener('visibilitychange', () => {
+  if (!theatre.on) return settle();
+  const v = theatre.pair[0]; // the story waits while the reader is elsewhere
+  if (document.hidden) { theatre.left = !v.paused; v.pause(); } else if (theatre.left) v.play().catch(() => {});
+});
 
 // ---- chapters bar ---------------------------------------------------------------------------------------------------
 new IntersectionObserver(([e]) => document.body.classList.toggle('under-way', !e.isIntersecting), { rootMargin: '-40% 0px 0px' }).observe($('.hero'));

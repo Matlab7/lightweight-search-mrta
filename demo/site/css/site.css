@@ -44,7 +44,7 @@ svg { fill: currentColor; }
 .actions a:hover { background: rgb(255 246 240 / .95); }
 .button { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px 0 22px; border: 0; border-radius: 28px; background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
 .button:hover { background: #38247c; transform: scale(1.03); }
-.button svg { width: 24px; height: 24px; }
+.button svg { flex: none; width: 24px; height: 24px; }
 .round { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, currentColor 13%, transparent); cursor: pointer; transition: background .2s; }
 .round:hover { background: color-mix(in srgb, currentColor 26%, transparent); }
 .round svg { width: 22px; height: 22px; }

@@ -31,6 +31,8 @@
   <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 4h7v2.4H6.4V11H4zM20 20h-7v-2.4h4.6V13H20z"/></symbol>
   <symbol id="next" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM16.5 5H19v14h-2.5z"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM15.5 8.2v7.6a4.4 4.4 0 0 0 0-7.6zM15.5 3.6v2.2a6.6 6.6 0 0 1 0 12.4v2.2a8.7 8.7 0 0 0 0-16.8z"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM22 9.7l-1.5-1.5-2.3 2.3-2.3-2.3-1.5 1.5 2.3 2.3-2.3 2.3 1.5 1.5 2.3-2.3 2.3 2.3 1.5-1.5-2.3-2.3z"/></symbol>
   <symbol id="prev" viewBox="0 0 24 24"><path d="M19 5v14L9 12zM5 5h2.5v14H5z"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M5.7 4 12 10.3 18.3 4 20 5.7 13.7 12 20 18.3 18.3 20 12 13.7 5.7 20 4 18.3 10.3 12 4 5.7z"/></symbol>
   <symbol id="ridge-a" viewBox="0 0 1440 90" preserveAspectRatio="none"><path opacity=".42" d="M0 90V43.4L20 44.6L40 53.1L60 71L80 85.5L100 88.5L120 88.5L140 88.5L160 88.5L180 87L200 80.6L220 84.9L240 88.5L260 88.5L280 88.5L300 88.5L320 87.2L340 75.3L360 56.8L380 45.5L400 43.6L420 41.1L440 36.5L460 39.2L480 49.4L500 54.4L520 48.6L540 42.6L560 43.2L580 43.3L600 38L620 36.5L640 46.4L660 58.2L680 60.7L700 57.7L720 57.7L740 56.2L760 44.7L780 29.1L800 22.7L820 25.2L840 25.6L860 22.8L880 26.1L900 34.4L920 35.7L940 27.4L960 21.8L980 25.2L1000 29.7L1020 30.9L1040 37.8L1060 55.6L1080 72.9L1100 79.3L1120 80.5L1140 85.2L1160 88.3L1180 82.2L1200 74.2L1220 76L1240 84.4L1260 87.2L1280 84.4L1300 85L1320 87.3L1340 80.3L1360 64.5L1380 53.5L1400 52.5L1420 52.3L1440 49.3V90z"/><path d="M0 90V83.8L20 81.1L40 71.2L60 58.6L80 52.2L100 51.2L120 48.9L140 45.8L160 48L180 53.9L200 55L220 49.9L240 46.4L260 47.7L280 48.4L300 46.5L320 48.8L340 58.2L360 67.2L380 69.5L400 69.1L420 70.9L440 70.8L460 64.1L480 56.4L500 55.6L520 59.3L540 60.2L560 59.2L580 62.1L600 66.8L620 65.4L640 58.6L660 55.2L680 57.6L700 60L720 60.7L740 66.3L760 78.1L780 87.7L800 89.7L820 89.7L840 89.7L860 89.7L880 88.8L900 84.5L920 87.3L940 89.7L960 89.7L980 89.7L1000 89.7L1020 88.9L1040 81.1L1060 68.9L1080 61.4L1100 60.1L1120 58.5L1140 55.4L1160 57.1L1180 63.9L1200 67.2L1220 63.5L1240 59.5L1260 59.8L1280 59.9L1300 56.4L1320 55.4L1340 61.8L1360 69.7L1380 71.4L1400 69.4L1420 69.4L1440 68.5V90z"/></symbol>
@@ -64,7 +66,7 @@
     <h1>Lightweight Search Beats Exact Solvers and Learned Policies in Heterogeneous Multi-Robot Task Allocation</h1>
     <p class="by">Doohyun Cho and Woo-Cheol Lee<br>Dnotitia, Inc. · AAMAS 2027, Hanoi</p>
     <p class="actions">
-      <button class="button" type="button" data-story="team"><svg aria-hidden="true"><use href="#play"/></svg>Play the story, 3 minutes</button>
+      <button class="button" type="button" data-story="team"><svg aria-hidden="true"><use href="#play"/></svg>Play the 3-minute story<svg role="img" aria-label="with sound"><use href="#sound"/></svg></button>
       <a href="#replay">Live replay</a>
       <a href="https://github.com/Matlab7/lightweight-search-mrta/blob/main/paper/main.pdf">Paper</a>
       <a href="https://github.com/Matlab7/lightweight-search-mrta">Code</a>
@@ -286,6 +288,7 @@
   <div class="wrap">
     <p>Doohyun Cho (<a href="https://orcid.org/0000-0001-6237-0072">ORCID</a>) and Woo-Cheol Lee (<a href="https://orcid.org/0000-0003-1308-2319">ORCID</a>), Dnotitia, Inc., Seoul</p>
     <p>The films are drawn from the recorded plans by the code in <a href="https://github.com/Matlab7/lightweight-search-mrta/tree/main/demo">demo/</a>. MIT licence. Uses three.js (MIT) and the typeface Jost (OFL).</p>
+    <p>The music and the effects are written in code too and played with the MuseScore General soundfont (MIT). The narrator is a synthetic voice, Kokoro (Apache 2.0).</p>
   </div>
 </footer>
 </body>
